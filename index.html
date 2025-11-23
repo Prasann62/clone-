@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terra Loom – Paper Bag Collection</title>
+
+  <!-- ✅ Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- ✅ Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+
+  <!-- ✅ AOS CSS (Scroll Animations) -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    /* 🌿 GLOBAL */
+    body {
+      background-image: url('bg-img.png'); /* ✅ Your full-page background */
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      color: white;
+      cursor: none;
+      overflow-x: hidden;
+    }
+
+    /* ✅ NAVBAR */
+    nav.navbar {
+      background: rgba(29, 57, 52, 0.9);
+      border-radius: 1rem;
+      padding: 0.6rem 1rem;
+      position: fixed;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 85%;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(6px);
+    }
+
+    .navbar-brand {
+      color: white !important;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.2rem;
+    }
+
+    .nav-link {
+      position: relative;
+      color: hsl(0, 0%, 85%) !important;
+      margin: 0 12px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      transform-origin: center;
+      width: 100%;
+      height: 2px;
+      background-color: #11e619;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: #11e619 !important;
+      text-shadow: 0 0 4px #11e619;
+    }
+
+    .nav-link:hover::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    /* ✅ HERO SECTION */
+    .section-header {
+      text-align: center;
+      padding-top: 9rem;
+      padding-bottom: 3rem;
+      color: #fff;
+    }
+
+    .section-header h1 {
+      color: #11e619;
+      font-weight: 700;
+      font-size: 2.3rem;
+    }
+
+    .section-header p {
+      color: #dcdcdc;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ✅ PRODUCT GRID */
+    .cards-container {
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 4rem 1rem 6rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2.5rem;
+    }
+
+    /* ✅ TRANSPARENT PRODUCT CARD */
+    .product-card {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(17, 230, 25, 0.1);
+      overflow: hidden;
+      transition: all 0.4s ease;
+      text-align: center;
+      padding: 2rem 1.5rem 2.5rem;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      height: 440px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 30px rgba(17, 230, 25, 0.4);
+    }
+
+    .product-image {
+      height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .product-image img {
+      width: 210px;
+      height: 210px;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.08);
+    }
+
+    .product-info h3 {
+      color: #11e619;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .product-info p {
+      color: #ddd;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .price {
+      color: #00ff73;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-explore {
+      display: inline-block;
+      background: linear-gradient(90deg, #0ec016, #11e619);
+      color: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-explore:hover {
+      background: #11e619;
+      box-shadow: 0 0 12px #11e619;
+      transform: scale(1.06);
+    }
+
+    /* ✅ FOOTER */
+    footer {
+      background-image: url('leafy-bg2.jpg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      border-top-left-radius: 1.5rem;
+      border-top-right-radius: 1.5rem;
+      padding: 2.5rem 0 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 47, 37, 0.6);
+      backdrop-filter: blur(3px);
+      z-index: 0;
+    }
+
+    footer .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    footer a {
+      color: #eaeaea;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    footer a:hover {
+      color: #11e619;
+      text-shadow: 0 0 5px #11e619;
+    }
+
+    /* ✅ Neon Cursor */
+    .cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 18px;
+      height: 18px;
+      background: radial-gradient(circle, #11e619 40%, rgba(17, 230, 25, 0.1) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 10px #11e619, 0 0 30px #11e619, 0 0 60px #11e619;
+      z-index: 9999;
+      opacity: 1;
+      transition: opacity 0.25s ease;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ✅ NAVBAR -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid justify-content-between">
+      <a class="navbar-brand" href="#">
+        <img src="Screenshot 2025-11-08 131234.png" alt="Terra Loom Logo" width="35" height="35" />
+        Terra Loom
+      </a>
+      <div class="d-flex align-items-center">
+        <a class="nav-link active" href="#">Home</a>
+        <a class="nav-link" href="#">Products</a>
+        <a class="nav-link" href="#">Sustainability</a>
+        <a class="nav-link" href="#">About Us</a>
+        <a class="nav-link" href="#">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ✅ HERO -->
+  <section class="section-header" data-aos="fade-down">
+    <h1>Our Paper Bag Collection</h1>
+    <p>Discover our sustainable bag collection designed to reduce environmental impact while keeping you stylish and organized.</p>
+  </section>
+
+  <!-- ✅ PRODUCT CARDS -->
+  <section class="cards-container">
+    <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="product-image"><img src="bag-img-3.png" alt="Flat Handle Bag" /></div>
+      <div class="product-info">
+        <h3>Flat Handle Bag</h3>
+        <p>Flat handle bags — clean & sturdy</p>
+        <div class="price">₹500</div>
+        <a href="#" class="btn-explore">Explore</a>
+      </div>
+    </div>
+
+    <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="product-image"><img src="d-cut-2.png" alt="D-Cut Bag" /></div>
+      <div class="product-info">
+        <h3>D-Cut Bag</h3>
+        <p>Durable bags with a smooth cut finish</p>
+        <div class="price">₹300</div>
+        <a href="#" class="btn-explore">Explore</a>
+      </div>
+    </div>
+
+    <div class="product-card" data-aos="fade-up" data-aos-delay="300">
+      <div class="product-image"><img src="foil-bag-1.png" alt="Foil Paper Bag" /></div>
+      <div class="product-info">
+        <h3>Foil Paper Bag</h3>
+        <p>Premium foil coating for glossy looks</p>
+        <div class="price">₹350</div>
+        <a href="#" class="btn-explore">Explore</a>
+      </div>
+    </div>
+
+    <div class="product-card" data-aos="fade-up" data-aos-delay="400">
+      <div class="product-image"><img src="grocery-bag-1.png" alt="Grocery Bag" /></div>
+      <div class="product-info">
+        <h3>Grocery Bag</h3>
+        <p>Eco-friendly paper grocery bag</p>
+        <div class="price">₹250</div>
+        <a href="#" class="btn-explore">Explore</a>
+      </div>
+    </div>
+
+    <div class="product-card" data-aos="fade-up" data-aos-delay="500">
+      <div class="product-image"><img src="mailer-bag.png" alt="Mailer Bag" /></div>
+      <div class="product-info">
+        <h3>Mailer Bag</h3>
+        <p>Perfect for parcel deliveries</p>
+        <div class="price">₹200</div>
+        <a href="#" class="btn-explore">Explore</a>
+      </div>
+    </div>
+
+    <div class="product-card" data-aos="fade-up" data-aos-delay="600">
+      <div class="product-image"><img src="window-bag-1.png" alt="Window Bag" /></div>
+      <div class="product-info">
+        <h3>Window Bag</h3>
+        <p>Showcase your products in style</p>
+        <div class="price">₹500</div>
+        <a href="#" class="btn-explore">Explore</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ FOOTER -->
+  <footer data-aos="fade-up">
+    <div class="container">
+      <div class="row align-items-start">
+        <div class="col-md-4 mb-4 text-center">
+          <iframe src="https://www.google.com/maps?q=Kappalur%20Toll%20Plaza%20Madurai&output=embed" width="100%" height="200" style="border:0; border-radius: 1rem;"></iframe>
+          <p class="mt-3 small">
+            Swagatham Building, Plot No: 3/207D, Ward No: 1<br>
+            Salaiyamman Temple Street, Kappalur Village,<br>
+            Thirumangalam Taluk, Madurai District - 625008, Tamil Nadu, India
+          </p>
+        </div>
+        <div class="col-md-4 text-center text-md-start">
+          <h5 style="color:#11e619;">Quick Links</h5>
+          <a href="#" class="d-block">Home</a>
+          <a href="#" class="d-block">Products</a>
+          <a href="#" class="d-block">About Us</a>
+          <a href="#" class="d-block">Contact</a>
+        </div>
+        <div class="col-md-4 text-center text-md-start">
+          <h5 style="color:#11e619;">Contact</h5>
+          <p><i class="bi bi-telephone"></i> +91 7760407920</p>
+          <p><i class="bi bi-envelope"></i> terraloomyashecopackpvtlimited@gmail.com</p>
+          <p><i class="bi bi-envelope"></i> info@terraloom.com</p>
+        </div>
+      </div>
+      <hr style="border-color:rgba(255,255,255,0.2);">
+      <div class="text-center small">
+        © 2025 | Designed by <span style="color:#11e619;">Lunoware Pvt Ltd.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ✅ Neon Cursor -->
+  <div class="cursor-dot"></div>
+
+  <!-- ✅ Cursor Animation -->
+  <script>
+    const cursor = document.querySelector(".cursor-dot");
+    let x = 0, y = 0, tx = 0, ty = 0;
+    document.addEventListener("mousemove", e => {tx = e.clientX; ty = e.clientY; cursor.style.opacity = 1;});
+    document.addEventListener("mouseleave", () => cursor.style.opacity = 0);
+    function animate() {x += (tx - x) * 0.15; y += (ty - y) * 0.15; cursor.style.transform = `translate(${x - 9}px, ${y - 9}px)`; requestAnimationFrame(animate);}
+    animate();
+  </script>
+
+  <!-- ✅ AOS Scroll Animations -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      offset: 100,
+      duration: 1000,
+      easing: "ease-in-out",
+      once: true,
+    });
+  </script>
+</body>
+</html>
